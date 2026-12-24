@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b3f">
+<title>BozorGo — Путеводитель по Узбекистану</title>
+<style>
+:root{--navy:#102b3f;--gold:#c89b52;--cream:#f7f3eb;--ink:#20313c;--muted:#71808a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{background:var(--navy);color:white;padding:24px 18px 30px;border-radius:0 0 26px 26px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:980px;margin:auto}
+.logo{font-weight:800;font-size:24px;letter-spacing:.3px}.logo span{color:var(--gold)}
+select,button,input{font:inherit;border-radius:12px;border:1px solid #d7d1c6;padding:10px;background:white;color:var(--ink)}
+.hero{max-width:980px;margin:32px auto 0}.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:0 0 10px}.hero p{color:#d9e1e5;margin:0}
+main{max-width:980px;margin:22px auto;padding:0 16px}.search{display:flex;gap:8px;margin:18px 0}.search input{flex:1;min-width:0}
+h2{font-size:22px;margin:24px 0 12px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{background:white}.chips button.active{background:var(--navy);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;border:1px solid #e9e2d7;border-radius:18px;padding:16px;box-shadow:0 5px 18px #2333440a}
+.emoji{font-size:32px}.card h3{margin:8px 0 4px}.muted{color:var(--muted);font-size:14px}.card button{margin-top:12px;border-color:var(--gold);color:var(--navy)}
+.panel{background:white;border-radius:18px;padding:18px;margin:16px 0}.route{padding:10px 0;border-bottom:1px solid #eee}.route:last-child{border:0}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="logo">Bozor<span>Go</span></div><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="uz">O‘zbekcha</option></select></nav>
+<div class="hero"><h1 id="headline">Узбекистан начинается с прогулки</h1><p id="subhead">Места, базары, вкусы и маршруты — в одном путеводителе.</p></div>
+</header>
+<main>
+<div class="search"><input id="search" placeholder="Найти место…"><button id="searchBtn">Найти</button></div>
+<h2 id="catTitle">Открой Самарканд</h2>
+<div class="chips"><button class="active" data-cat="all">Все</button><button data-cat="sight">Достопримечательности</button><button data-cat="market">Базары</button><button data-cat="food">Еда</button></div>
+<section class="grid" id="places"></section>
+<div class="panel"><h2 id="routeTitle">Идея для прогулки</h2><div class="route">☀️ Регистан → Сиабский базар → Мечеть Биби-Ханым</div><p class="muted" id="routeNote">Маршрут для самостоятельной прогулки. Уточняйте часы работы и цены на месте.</p></div>
+<div class="panel"><h2 id="phraseTitle">Полезные фразы</h2><p>Здравствуйте — Assalomu alaykum</p><p>Сколько это стоит? — Bu qancha turadi?</p><p>Спасибо — Rahmat</p></div>
+</main>
+<footer>BozorGo · Демоверсия путеводителя по Узбекистану</footer>
+<script>
+const places=[
+{cat:'sight',emoji:'🕌',ru:'Площадь Регистан',en:'Registan Square',uz:'Registon maydoni',desc:'Исторический ансамбль медресе в центре Самарканда.'},
+{cat:'market',emoji:'🧺',ru:'Сиабский базар',en:'Siab Bazaar',uz:'Siyob bozori',desc:'Местный рынок со специями, сухофруктами и лепёшками.'},
+{cat:'sight',emoji:'🏛️',ru:'Мавзолей Гур-Эмир',en:'Gur-e-Amir Mausoleum',uz:'Go‘ri Amir maqbarasi',desc:'Знаменитый архитектурный памятник Самарканда.'},
+{cat:'food',emoji:'🍽️',ru:'Самаркандский плов',en:'Samarkand plov',uz:'Samarqand palovi',desc:'Попробуйте местную кухню в кафе и семейных ресторанах.'},
+{cat:'sight',emoji:'🕌',ru:'Мечеть Биби-Ханым',en:'Bibi-Khanym Mosque',uz:'Bibixonim masjidi',desc:'Один из известных памятников исторического города.'},
+{cat:'market',emoji:'🥖',ru:'Ремесленные лавки',en:'Craft shops',uz:'Hunarmandlar do‘konlari',desc:'Сувениры, керамика и изделия местных мастеров.'}
+];
+let category='all',lang='ru';
+const labels={ru:{search:'Найти место…',headline:'Узбекистан начинается с прогулки',sub:'Места, базары, вкусы и маршруты — в одном путеводителе.',cat:'Открой Самарканд',route:'Идея для прогулки',note:'Маршрут для самостоятельной прогулки. Уточняйте часы работы и цены на месте.',phrases:'Полезные фразы',all:'Все',sight:'Достопримечательности',market:'Базары',food:'Еда',find:'Найти',more:'Подробнее',saved:'Сохранено'},en:{search:'Find a place…',headline:'Discover Uzbekistan one walk at a time',sub:'Places, bazaars, flavours and routes in one guide.',cat:'Discover Samarkand',route:'A walk idea',note:'A suggested self-guided walk. Check opening hours and prices locally.',phrases:'Useful phrases',all:'All',sight:'Landmarks',market:'Bazaars',food:'Food',find:'Search',more:'Details',saved:'Saved'},uz:{search:'Joy qidiring…',headline:'O‘zbekistonni sayr qilib kashf eting',sub:'Joylar, bozorlar, ta’mlar va yo‘nalishlar — bitta qo‘llanmada.',cat:'Samarqandni kashf eting',route:'Sayr g‘oyasi',note:'Mustaqil sayr uchun tavsiya. Ish vaqti va narxlarni joyida tekshiring.',phrases:'Foydali iboralar',all:'Barchasi',sight:'Diqqatga sazovor joylar',market:'Bozorlar',food:'Taomlar',find:'Qidirish',more:'Batafsil',saved:'Saqlandi'}};
+function render(){const t=labels[lang];document.getElementById('headline').textContent=t.headline;document.getElementById('subhead').textContent=t.sub;document.getElementById('catTitle').textContent=t.cat;document.getElementById('routeTitle').textContent=t.route;document.getElementById('routeNote').textContent=t.note;document.getElementById('phraseTitle').textContent=t.phrases;document.getElementById('search').placeholder=t.search;document.getElementById('searchBtn').textContent=t.find;document.querySelectorAll('[data-cat]').forEach(b=>{b.textContent=t[b.dataset.cat];b.classList.toggle('active',b.dataset.cat===category)});const q=document.getElementById('search').value.toLowerCase();document.getElementById('places').innerHTML=places.filter(p=>(category==='all'||p.cat===category)&&((p[lang]+' '+p.desc).toLowerCase().includes(q))).map((p,i)=>`<article class="card"><div class="emoji">${p.emoji}</div><h3>${p[lang]}</h3><p class="muted">${p.desc}</p><button onclick="save('${p.ru}')">♡ ${t.more}</button></article>`).join('')||'<p>Ничего не найдено.</p>'}
+function save(name){let a=JSON.parse(localStorage.getItem('bozorgo-saved')||'[]');if(!a.includes(name))a.push(name);localStorage.setItem('bozorgo-saved',JSON.stringify(a));alert(labels[lang].saved+': '+name)}
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{category=b.dataset.cat;render()});document.getElementById('lang').onchange=e=>{lang=e.target.value;render()};document.getElementById('search').oninput=render;document.getElementById('searchBtn').onclick=render;render();
+</script>
+</body></html>
