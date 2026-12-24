@@ -4,421 +4,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BozorGo — Discover Uzbekistan</title>
+<title>BozorGo — Узбекистан</title>
 <style>
 *{box-sizing:border-box}
-:root{
---green:#126b50;
---dark:#173c32;
---cream:#f7f5ed;
---gold:#d6a95c;
---white:#fff;
-}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:var(--cream);
-color:var(--dark);
-}
-header{
-background:var(--dark);
-color:white;
-padding:24px 7%;
-border-radius:0 0 28px 28px;
-}
-nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:15px;
-max-width:1100px;
-margin:auto;
-}
-.logo{font-size:27px;font-weight:bold}
-.logo span{color:var(--gold)}
-select{
-padding:10px;
-border-radius:12px;
-border:1px solid #ffffff55;
-background:var(--dark);
-color:white;
-}
-.hero{
-max-width:1100px;
-margin:55px auto 35px;
-padding:0 20px;
-}
-.tag{
-color:var(--gold);
-font-size:13px;
-letter-spacing:2px;
-font-weight:bold;
-}
-h1{
-font-size:clamp(35px,7vw,65px);
-line-height:1.08;
-margin:18px 0;
-}
-.hero p{color:#d1ddd7;font-size:17px;line-height:1.6}
-.search{
-display:flex;
-gap:10px;
-margin-top:30px;
-max-width:650px;
-}
-.search input{
-flex:1;
-min-width:0;
-padding:17px;
-border:0;
-border-radius:14px;
-font-size:15px;
-}
-button{
-cursor:pointer;
-border:0;
-border-radius:13px;
-padding:14px 20px;
-font-weight:bold;
-background:var(--gold);
-color:#23382f;
-}
-main{max-width:1100px;margin:40px auto;padding:0 20px}
-.section-title{
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:12px;
-}
-h2{font-size:28px}
-.cities{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:16px;
-margin:25px 0 45px;
-}
-.city{
-min-height:180px;
-border-radius:22px;
-padding:22px;
-display:flex;
-flex-direction:column;
-justify-content:flex-end;
-color:white;
-background:linear-gradient(145deg,#236e55,#163c32);
-cursor:pointer;
-transition:.2s;
-}
-.city:nth-child(2){background:linear-gradient(145deg,#b47c3e,#613d26)}
-.city:nth-child(3){background:linear-gradient(145deg,#647c78,#273e3c)}
-.city:hover,.place:hover{transform:translateY(-4px)}
-.city .emoji{font-size:38px}
-.city h3{font-size:23px;margin:12px 0 5px}
-.city p{margin:0;color:#e5e8df}
-.filters{
-display:flex;
-gap:9px;
-flex-wrap:wrap;
-margin:20px 0;
-}
-.filters button{
-background:#e8e5d9;
-color:var(--dark);
-}
-.filters button.active{
-background:var(--green);
-color:white;
-}
-.places{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:18px;
-}
-.place{
-background:white;
-border-radius:20px;
-overflow:hidden;
-transition:.2s;
-box-shadow:0 5px 20px #173c3210;
-}
-.cover{
-height:145px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:65px;
-background:linear-gradient(135deg,#e8d4a8,#c4a16a);
-}
-.place:nth-child(2) .cover{background:linear-gradient(135deg,#e8d9b9,#a9b5a1)}
-.place:nth-child(3) .cover{background:linear-gradient(135deg,#d9c2a4,#a87e61)}
-.place:nth-child(4) .cover{background:linear-gradient(135deg,#c6d5c8,#769a84)}
-.info{padding:17px}
-.info h3{margin:0 0 9px}
-.info p{color:#718078;line-height:1.5;font-size:14px;min-height:42px}
-.actions{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-}
-.details{
-background:var(--green);
-color:white;
-padding:10px 14px;
-font-size:13px;
-}
-.fav{
-background:#f4eee1;
-padding:10px;
-}
-footer{
-margin-top:55px;
-background:var(--dark);
-color:white;
-text-align:center;
-padding:35px 15px;
-}
-footer span{color:var(--gold)}
-.empty{padding:25px;color:#718078}
-@media(max-width:500px){
-header{padding:20px 16px}
-.hero{margin-top:40px}
-.search button{padding:12px}
-h2{font-size:23px}
-}
+body{margin:0;background:#102b2f;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#e4cf83}
+select{background:#203c3e;color:white;padding:10px;border-radius:10px}
+.hero{padding:65px 7% 75px;background:linear-gradient(90deg,#102b2f 15%,#102b2fcc),url('https://images.unsplash.com/photo-1548013146-72479768bada?w=1600') center/cover}
+.tag{color:#e4cf83;letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(38px,7vw,65px);max-width:650px;line-height:1.1}
+.hero p{color:#c3d3d0;font-size:17px;max-width:600px;line-height:1.7}
+.search{display:flex;gap:10px;max-width:650px;margin-top:30px}
+input{flex:1;min-width:0;padding:17px;border:0;border-radius:12px;font-size:15px}
+button{background:#e4cf83;color:#173331;border:0;border-radius:12px;padding:15px 25px;font-weight:bold;cursor:pointer}
+section{padding:45px 7%}
+h2{font-size:29px}
+.sub{color:#a9c0bc}
+.cities{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{position:relative;height:290px;border-radius:18px;overflow:hidden;background:#294344}
+.card img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover img{transform:scale(1.06)}
+.overlay{position:absolute;inset:0;background:linear-gradient(transparent 35%,#071b1beF);display:flex;flex-direction:column;justify-content:end;padding:22px}
+.overlay h3{font-size:25px;margin:0 0 8px}
+.overlay p{color:#e0e8e5;margin:0}
+.categories{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.category{border:1px solid #49615d;padding:15px 20px;border-radius:14px;color:#e4cf83}
+footer{text-align:center;padding:35px;color:#9bb2ad;border-top:1px solid #34504d}
 </style>
 </head>
 <body>
 
 <header>
-<nav>
-<div class="logo">Bozor<span>Go.</span></div>
-<select id="language" onchange="changeLanguage()">
-<option value="ru">Русский</option>
-<option value="en">English</option>
-<option value="uz">O‘zbekcha</option>
+<div class="logo">BozorGo.</div>
+<select>
+<option>Русский</option>
+<option>English</option>
+<option>O‘zbekcha</option>
 </select>
-</nav>
-
-<section class="hero">
-<div class="tag" id="tag">DISCOVER THE BEAUTY OF UZBEKISTAN</div>
-<h1 id="headline">Узбекистан<br>начинается здесь.</h1>
-<p id="subtitle">Открывай города, находи скрытые места и знакомься с настоящей культурой Узбекистана.</p>
-<div class="search">
-<input id="search" placeholder="Найти место или город..." oninput="renderPlaces()">
-<button onclick="renderPlaces()" id="searchBtn">Найти</button>
-</div>
-</section>
 </header>
 
-<main>
-<div class="section-title">
-<h2 id="citiesTitle">Открой Узбекистан</h2>
-</div>
-<div class="cities">
-<div class="city" onclick="chooseCity('Самарканд')">
-<div class="emoji">🕌</div>
-<h3>Самарканд</h3>
-<p>Город легенд и истории</p>
-</div>
-<div class="city" onclick="chooseCity('Бухара')">
-<div class="emoji">🏛️</div>
-<h3>Бухара</h3>
-<p>Восточная сказка</p>
-</div>
-<div class="city" onclick="chooseCity('Ташкент')">
-<div class="emoji">🌆</div>
-<h3>Ташкент</h3>
-<p>Современность и традиции</p>
+<div class="hero">
+<div class="tag">DISCOVER THE BEAUTY OF UZBEKISTAN</div>
+<h1>Узбекистан начинается здесь.</h1>
+<p>Открывай удивительные города, находи секретные места и знакомься с настоящей культурой Узбекистана.</p>
+<div class="search">
+<input id="search" placeholder="Найти город или место...">
+<button onclick="findPlace()">Найти</button>
 </div>
 </div>
 
-<div class="section-title">
-<h2 id="placesTitle">Популярные места</h2>
+<section>
+<div class="tag">EXPLORE UZBEKISTAN</div>
+<h2>Открой для себя города</h2>
+<p class="sub">Каждый город — отдельная история.</p>
+
+<div class="cities">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=700" alt="Самарканд">
+<div class="overlay">
+<h3>Самарканд</h3>
+<p>Величие Шёлкового пути</p>
 </div>
-<div class="filters">
-<button class="active" onclick="filter('all',this)" id="all">Все</button>
-<button onclick="filter('sights',this)" id="sights">Достопримечательности</button>
-<button onclick="filter('markets',this)" id="markets">Базары</button>
-<button onclick="filter('food',this)" id="food">Еда</button>
-<button onclick="filter('favorites',this)" id="favorites">♡ Избранное</button>
 </div>
-<div class="places" id="places"></div>
-</main>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=700" alt="Бухара">
+<div class="overlay">
+<h3>Бухара</h3>
+<p>Город древних легенд</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=700" alt="Ташкент">
+<div class="overlay">
+<h3>Ташкент</h3>
+<p>Традиции и современность</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="tag">FIND YOUR EXPERIENCE</div>
+<h2>Что тебя интересует?</h2>
+<div class="categories">
+<div class="category">🏛 Достопримечательности</div>
+<div class="category">🛍 Базары</div>
+<div class="category">🍽 Национальная кухня</div>
+<div class="category">🏨 Отели</div>
+<div class="category">📸 Красивые места</div>
+</div>
+</section>
 
 <footer>
-<div class="logo">Bozor<span>Go.</span></div>
-<p id="footerText">Путешествуй. Исследуй. Открывай Узбекистан.</p>
-<small>© 2026 BozorGo</small>
+BozorGo © 2026 — Discover Uzbekistan
 </footer>
 
 <script>
-const data=[
-{id:1,city:"Самарканд",name:"Площадь Регистан",type:"sights",emoji:"🕌",desc:"Величественный архитектурный ансамбль в сердце Самарканда."},
-{id:2,city:"Самарканд",name:"Сиабский базар",type:"markets",emoji:"🧺",desc:"Восточный рынок со специями, фруктами и лепёшками."},
-{id:3,city:"Самарканд",name:"Мавзолей Гур-Эмир",type:"sights",emoji:"🏛️",desc:"Знаменитый исторический памятник Самарканда."},
-{id:4,city:"Самарканд",name:"Самаркандский плов",type:"food",emoji:"🍚",desc:"Попробуй настоящий узбекский плов."},
-{id:5,city:"Бухара",name:"Арк",type:"sights",emoji:"🏰",desc:"Древняя крепость и символ Бухары."},
-{id:6,city:"Бухара",name:"Торговые купола",type:"markets",emoji:"🛍️",desc:"Традиционные восточные торговые ряды."},
-{id:7,city:"Ташкент",name:"Комплекс Хаст-Имам",type:"sights",emoji:"🕌",desc:"Исторический духовный центр столицы."},
-{id:8,city:"Ташкент",name:"Чорсу",type:"markets",emoji:"🥭",desc:"Знаменитый базар с восточной атмосферой."},
-{id:9,city:"Ташкент",name:"Центр плова",type:"food",emoji:"🍛",desc:"Знакомство с традиционной узбекской кухней."}
-];
-
-let currentFilter="all";
-let currentCity="";
-let favorites=[];
-let lang="ru";
-
-const translations={
-ru:{
-tag:"DISCOVER THE BEAUTY OF UZBEKISTAN",
-headline:"Узбекистан<br>начинается здесь.",
-subtitle:"Открывай города, находи скрытые места и знакомься с настоящей культурой Узбекистана.",
-search:"Найти место или город...",searchBtn:"Найти",
-cities:"Открой Узбекистан",places:"Популярные места",
-all:"Все",sights:"Достопримечательности",markets:"Базары",food:"Еда",favorites:"♡ Избранное",
-footer:"Путешествуй. Исследуй. Открывай Узбекистан.",
-detail:"Подробнее",empty:"Ничего не найдено.",
-descs:[
-"Величественный архитектурный ансамбль в сердце Самарканда.",
-"Восточный рынок со специями, фруктами и лепёшками.",
-"Знаменитый исторический памятник Самарканда.",
-"Попробуй настоящий узбекский плов.",
-"Древняя крепость и символ Бухары.",
-"Традиционные восточные торговые ряды.",
-"Исторический духовный центр столицы.",
-"Знаменитый базар с восточной атмосферой.",
-"Знакомство с традиционной узбекской кухней."
-]
-},
-en:{
-tag:"DISCOVER THE BEAUTY OF UZBEKISTAN",
-headline:"Uzbekistan<br>starts here.",
-subtitle:"Discover cities, find hidden places and experience the real culture of Uzbekistan.",
-search:"Find a place or city...",searchBtn:"Search",
-cities:"Discover Uzbekistan",places:"Popular places",
-all:"All",sights:"Attractions",markets:"Markets",food:"Food",favorites:"♡ Favorites",
-footer:"Travel. Explore. Discover Uzbekistan.",
-detail:"Explore",empty:"No places found.",
-descs:[
-"A magnificent architectural ensemble in the heart of Samarkand.",
-"An oriental market with spices, fruits and bread.",
-"A famous historical monument of Samarkand.",
-"Try authentic Uzbek plov.",
-"An ancient fortress and symbol of Bukhara.",
-"Traditional oriental trading domes.",
-"A historic spiritual center of the capital.",
-"A famous bazaar with an oriental atmosphere.",
-"Discover traditional Uzbek cuisine."
-]
-},
-uz:{
-tag:"O‘ZBEKISTON GO‘ZALLIGINI KASHF ETING",
-headline:"O‘zbekiston<br>shu yerdan boshlanadi.",
-subtitle:"Shaharlarni kashf eting, yashirin joylarni toping va O‘zbekiston madaniyati bilan tanishing.",
-search:"Joy yoki shaharni qidiring...",searchBtn:"Qidirish",
-cities:"O‘zbekistonni kashf eting",places:"Mashhur joylar",
-all:"Barchasi",sights:"Diqqatga sazovor joylar",markets:"Bozorlar",food:"Taomlar",favorites:"♡ Sevimlilar",
-footer:"Sayohat qiling. Kashf eting. O‘zbekistonni o‘rganing.",
-detail:"Batafsil",empty:"Joylar topilmadi.",
-descs:[
-"Samarqand markazidagi muhtasham me'moriy majmua.",
-"Ziravorlar, mevalar va nonlar bilan sharqona bozor.",
-"Samarqandning mashhur tarixiy obidasi.",
-"Haqiqiy o‘zbek palovini tatib ko‘ring.",
-"Buxoroning qadimiy qal'asi.",
-"An'anaviy sharq savdo rastalari.",
-"Poytaxtning tarixiy ma'naviy markazi.",
-"Mashhur sharqona bozor.",
-"An'anaviy o‘zbek taomlari bilan tanishing."
-]
+function findPlace(){
+const value=document.getElementById('search').value.trim();
+if(value){
+alert('Скоро здесь появятся интересные места: '+value);
+}else{
+alert('Введите название города или места');
 }
-};
-
-function changeLanguage(){
-lang=document.getElementById("language").value;
-const t=translations[lang];
-document.getElementById("tag").textContent=t.tag;
-document.getElementById("headline").innerHTML=t.headline;
-document.getElementById("subtitle").textContent=t.subtitle;
-document.getElementById("search").placeholder=t.search;
-document.getElementById("searchBtn").textContent=t.searchBtn;
-document.getElementById("citiesTitle").textContent=t.cities;
-document.getElementById("placesTitle").textContent=t.places;
-document.getElementById("all").textContent=t.all;
-document.getElementById("sights").textContent=t.sights;
-document.getElementById("markets").textContent=t.markets;
-document.getElementById("food").textContent=t.food;
-document.getElementById("favorites").textContent=t.favorites;
-document.getElementById("footerText").textContent=t.footer;
-renderPlaces();
 }
-
-function filter(type,btn){
-currentFilter=type;
-document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-renderPlaces();
-}
-
-function chooseCity(city){
-currentCity=city;
-document.getElementById("search").value="";
-currentFilter="all";
-document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
-document.getElementById("all").classList.add("active");
-renderPlaces();
-document.getElementById("placesTitle").textContent=city;
-document.getElementById("placesTitle").scrollIntoView({behavior:"smooth"});
-}
-
-function renderPlaces(){
-const q=document.getElementById("search").value.toLowerCase();
-const t=translations[lang];
-const list=data.filter((p,i)=>{
-const name=lang==="en"?[
-"Registan Square","Siab Bazaar","Gur-e-Amir Mausoleum","Samarkand Plov","Ark Fortress","Trading Domes","Hazrati Imam Complex","Chorsu Bazaar","Plov Center"
-][i]:lang==="uz"?[
-"Registon maydoni","Siyob bozori","Go‘ri Amir maqbarasi","Samarqand palovi","Ark qal'asi","Savdo gumbazlari","Hazrati Imom majmuasi","Chorsu bozori","Palov markazi"
-][i]:p.name;
-const matches=(name+" "+p.city+" "+p.desc).toLowerCase().includes(q);
-return matches &&
-(!currentCity||p.city===currentCity)&&
-(currentFilter==="all"||p.type===currentFilter||(currentFilter==="favorites"&&favorites.includes(p.id)));
-});
-document.getElementById("places").innerHTML=list.length?list.map(p=>{
-const i=data.indexOf(p);
-const name=lang==="en"?["Registan Square","Siab Bazaar","Gur-e-Amir Mausoleum","Samarkand Plov","Ark Fortress","Trading Domes","Hazrati Imam Complex","Chorsu Bazaar","Plov Center"][i]:lang==="uz"?["Registon maydoni","Siyob bozori","Go‘ri Amir maqbarasi","Samarqand palovi","Ark qal'asi","Savdo gumbazlari","Hazrati Imom majmuasi","Chorsu bozori","Palov markazi"][i]:p.name;
-return `<article class="place">
-<div class="cover">${p.emoji}</div>
-<div class="info">
-<small>${p.city}</small>
-<h3>${name}</h3>
-<p>${t.descs[i]}</p>
-<div class="actions">
-<button class="details" onclick="showDetails(${p.id})">${t.detail}</button>
-<button class="fav" onclick="toggleFav(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button>
-</div>
-</div></article>`;
-}).join(""):`<p class="empty">${t.empty}</p>`;
-}
-
-function toggleFav(id){
-favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-renderPlaces();
-}
-
-function showDetails(id){
-const p=data.find(x=>x.id===id);
-const i=data.indexOf(p);
-const name=lang==="en"?["Registan Square","Siab Bazaar","Gur-e-Amir Mausoleum","Samarkand Plov","Ark Fortress","Trading Domes","Hazrati Imam Complex","Chorsu Bazaar","Plov Center"][i]:lang==="uz"?["Registon maydoni","Siyob bozori","Go‘ri Amir maqbarasi","Samarqand palovi","Ark qal'asi","Savdo gumbazlari","Hazrati Imom majmuasi","Chorsu bozori","Palov markazi"][i]:p.name;
-alert(p.emoji+" "+name+"\n"+p.city+"\n\n"+translations[lang].descs[i]);
-}
-
-renderPlaces();
 </script>
 </body>
 </html>
